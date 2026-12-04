@@ -1931,6 +1931,7 @@ class ChartMetadata(TypedDict):
     house_system: str
     node_type: str
     timezone_used: str
+    ephemeris: NotRequired["EphemerisInfo"]
 
 
 class ChartPayload(TypedDict):
@@ -2731,6 +2732,7 @@ class DashaMetadata(TypedDict):
     house_system: str
     node_type: str
     timezone_used: str
+    ephemeris: NotRequired["EphemerisInfo"]
     system: str
     levels_requested: int
     reference_date: str
@@ -2772,6 +2774,7 @@ class DashaRequestV2(TypedDict):
     reference_date: NotRequired[Union[str, None]]
     levels: NotRequired[int]
     dasha_mode: NotRequired[Literal["classical", "astrosage"]]
+    boundary_precision: NotRequired[Literal["date", "datetime"]]
 
 
 class DashaV2Response(TypedDict):
@@ -2996,6 +2999,14 @@ class EphemerisGridCell(TypedDict):
     motion_marker: NotRequired[Union[str, None]]
     entered_sign: bool
     station: bool
+
+
+class EphemerisInfo(TypedDict):
+    """Ephemeris engine that computed a response (calculation provenance)."""
+    provider: str
+    name: str
+    version: str
+    data: NotRequired[Union[str, None]]
 
 
 class EphemerisMeta(TypedDict):
@@ -8659,6 +8670,7 @@ class TransitInsightMeta(TypedDict):
     include_houses: bool
     timeline_pass_count: int
     generated_fact_count: int
+    ephemeris: NotRequired["EphemerisInfo"]
 
 
 class TransitInsightsResponse(TypedDict):
@@ -8777,6 +8789,7 @@ class TransitSearchMeta(TypedDict):
     range_end: str
     generated_at: str
     resolved_time: NotRequired[Union[dict[str, Any], None]]
+    ephemeris: NotRequired["EphemerisInfo"]
 
 
 class TransitSearchNextExact(TypedDict):
@@ -8894,6 +8907,7 @@ class TransitTimelineIndexMeta(TypedDict):
     range_end: str
     generated_at: str
     resolved_time: NotRequired[Union[dict[str, Any], None]]
+    ephemeris: NotRequired["EphemerisInfo"]
     chart_id: str
     generated_document_count: int
     timeline_pass_count: int
@@ -8915,6 +8929,7 @@ class TransitTimelineMeta(TypedDict):
     range_end: str
     generated_at: str
     resolved_time: NotRequired[Union[dict[str, Any], None]]
+    ephemeris: NotRequired["EphemerisInfo"]
 
 
 class TransitTimelineRequest(TypedDict):
@@ -9046,7 +9061,7 @@ class TransitsCalculateTransitPlanet(TypedDict):
     sign: str
     pos: float
     abs_pos: float
-    house: int
+    house: NotRequired[Union[int, None]]
     retrograde: bool
     speed: float
     variant: NotRequired[Union[str, None]]
@@ -9126,6 +9141,7 @@ class VargasMetadata(TypedDict):
     house_system: str
     node_type: str
     timezone_used: str
+    ephemeris: NotRequired["EphemerisInfo"]
     requested_divisions: list[int]
     supported_divisions: list[int]
     calibrated_divisions: list[int]
@@ -10484,6 +10500,7 @@ __all__ = [
     "EphemerisDisplay",
     "EphemerisDisplayMotionMarkers",
     "EphemerisGridCell",
+    "EphemerisInfo",
     "EphemerisMeta",
     "EphemerisRawRow",
     "EphemerisRequest",
