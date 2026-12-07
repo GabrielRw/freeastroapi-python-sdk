@@ -280,6 +280,7 @@ class HoroscopeDailyResource:
         date: str | None = None,
         timezone: str | None = None,
         tz_str: str | None = None,
+        lang: str | None = None,
         locale: str | None = None,
         options: RequestOptions | None = None,
     ) -> schemas.HoroscopeDailyBulkResponse:
@@ -289,7 +290,7 @@ class HoroscopeDailyResource:
 
         ``GET /api/v1/horoscope/daily/bulk``
         """
-        return cast("schemas.HoroscopeDailyBulkResponse", self._client.request("GET", "/api/v1/horoscope/daily/bulk", params=_query({"date": date, "timezone": timezone, "tz_str": tz_str, "locale": locale}), json=None, options=options))
+        return cast("schemas.HoroscopeDailyBulkResponse", self._client.request("GET", "/api/v1/horoscope/daily/bulk", params=_query({"date": date, "timezone": timezone, "tz_str": tz_str, "lang": lang, "locale": locale}), json=None, options=options))
 
     def personal_v1(
         self,
@@ -2426,6 +2427,7 @@ class AsyncHoroscopeDailyResource:
         date: str | None = None,
         timezone: str | None = None,
         tz_str: str | None = None,
+        lang: str | None = None,
         locale: str | None = None,
         options: RequestOptions | None = None,
     ) -> schemas.HoroscopeDailyBulkResponse:
@@ -2435,7 +2437,7 @@ class AsyncHoroscopeDailyResource:
 
         ``GET /api/v1/horoscope/daily/bulk``
         """
-        return cast("schemas.HoroscopeDailyBulkResponse", await self._client.request("GET", "/api/v1/horoscope/daily/bulk", params=_query({"date": date, "timezone": timezone, "tz_str": tz_str, "locale": locale}), json=None, options=options))
+        return cast("schemas.HoroscopeDailyBulkResponse", await self._client.request("GET", "/api/v1/horoscope/daily/bulk", params=_query({"date": date, "timezone": timezone, "tz_str": tz_str, "lang": lang, "locale": locale}), json=None, options=options))
 
     async def personal_v1(
         self,
