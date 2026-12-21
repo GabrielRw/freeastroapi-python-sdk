@@ -904,6 +904,7 @@ class BaseChartRequestV1(TypedDict):
     day: int
     hour: int
     minute: int
+    second: NotRequired[int]
     city: NotRequired[str]
     lat: NotRequired[Union[float, None]]
     lng: NotRequired[Union[float, None]]
@@ -1931,6 +1932,7 @@ class ChartMetadata(TypedDict):
     house_system: str
     node_type: str
     timezone_used: str
+    ephemeris: NotRequired["EphemerisInfo"]
 
 
 class ChartPayload(TypedDict):
@@ -2731,6 +2733,7 @@ class DashaMetadata(TypedDict):
     house_system: str
     node_type: str
     timezone_used: str
+    ephemeris: NotRequired["EphemerisInfo"]
     system: str
     levels_requested: int
     reference_date: str
@@ -2744,6 +2747,7 @@ class DashaRequestV1(TypedDict):
     day: int
     hour: int
     minute: int
+    second: NotRequired[int]
     city: NotRequired[str]
     lat: NotRequired[Union[float, None]]
     lng: NotRequired[Union[float, None]]
@@ -2772,6 +2776,7 @@ class DashaRequestV2(TypedDict):
     reference_date: NotRequired[Union[str, None]]
     levels: NotRequired[int]
     dasha_mode: NotRequired[Literal["classical", "astrosage"]]
+    boundary_precision: NotRequired[Literal["date", "datetime"]]
 
 
 class DashaV2Response(TypedDict):
@@ -2996,6 +3001,14 @@ class EphemerisGridCell(TypedDict):
     motion_marker: NotRequired[Union[str, None]]
     entered_sign: bool
     station: bool
+
+
+class EphemerisInfo(TypedDict):
+    """Ephemeris engine that computed a response (calculation provenance)."""
+    provider: str
+    name: str
+    version: str
+    data: NotRequired[Union[str, None]]
 
 
 class EphemerisMeta(TypedDict):
@@ -4818,6 +4831,101 @@ class KPDashaTimelinePeriod(TypedDict):
     sub_periods: NotRequired[Union[list["KPDashaTimelinePeriod"], None]]
 
 
+class KPHoraryDivision(TypedDict):
+    number: int
+    start_degree: float
+    end_degree: float
+    span_degrees: float
+    sign: str
+    sign_id: int
+    start_degree_in_sign: float
+    start_dms: str
+    sign_lord: str
+    nakshatra: str
+    nakshatra_id: int
+    star_lord: str
+    sub_lord: str
+    split_at_sign_boundary: bool
+
+
+class KPHoraryInfo(TypedDict):
+    number: int
+    division: "KPHoraryDivision"
+    ascendant_point: str
+    ascendant_policy: str
+    ascendant_degree: float
+    cusp_method: str
+
+
+class KPHoraryMetadata(TypedDict):
+    endpoint_version: str
+    ruleset_version: str
+    calculation_engine: str
+    planet_position_policy: str
+    ayanamsha: str
+    house_system: str
+    house_code: str
+    node_type: str
+    timezone_used: str
+    julian_day_ut: float
+    subdivision_basis: str
+    subdivision_boundary_policy: str
+    significator_policy: str
+    node_policy: str
+    horary_ascendant_policy: str
+    horary_solver: "KPHorarySolver"
+
+
+class KPHoraryRequest(TypedDict):
+    year: int
+    month: int
+    day: int
+    hour: int
+    minute: int
+    second: NotRequired[int]
+    city: NotRequired[str]
+    lat: NotRequired[Union[float, None]]
+    lng: NotRequired[Union[float, None]]
+    tz_str: NotRequired[str]
+    ayanamsha: NotRequired[Literal["kp"]]
+    house_system: NotRequired[Literal["placidus"]]
+    node_type: NotRequired[str]
+    reference_date: NotRequired[Union[str, None]]
+    horary_number: int
+    dasha_levels: NotRequired[int]
+    ascendant_point: NotRequired[Literal["start", "mid"]]
+
+
+class KPHoraryResponse(TypedDict):
+    system: "KPSystem"
+    horary: "KPHoraryInfo"
+    question: "KPBirthContext"
+    ayanamsha: "KPAyanamsha"
+    angles: "KPAngles"
+    ascendant: "KPAscendant"
+    planets: list["KPPlanet"]
+    cusps: list["KPCusp"]
+    cuspal_sub_lord_table: list["KPCuspalSubLordRow"]
+    planet_significators: list["KPPlanetSignificator"]
+    house_significators: list["KPHouseSignificator"]
+    ruling_planets: "KPRulingPlanets"
+    dasha: "KPDashaResponse"
+    metadata: "KPHoraryMetadata"
+
+
+class KPHorarySolver(TypedDict):
+    true_obliquity_degrees: float
+    true_ayanamsha_degrees: float
+    tropical_ascendant_degrees: float
+    ascendant_residual_arcseconds: float
+
+
+class KPHoraryTableResponse(TypedDict):
+    count: int
+    default_ascendant_point: str
+    divisions: list["KPHoraryDivision"]
+
+
 class KPHouseSignificator(TypedDict):
     house: int
     levels: "KPHouseSignificatorLevels"
@@ -4901,6 +5009,7 @@ class KPRulingPlanets(TypedDict):
     moment_basis: str
     timezone_used: str
     day_lord: str
+    day_start: NotRequired[Union[str, None]]
     ascendant: "KPRulingPoint"
     moon: "KPRulingPoint"
     components: list["KPRulingComponent"]
@@ -6561,6 +6670,7 @@ class PanchangRequestV1(TypedDict):
     day: int
     hour: NotRequired[int]
     minute: NotRequired[int]
+    second: NotRequired[int]
     city: NotRequired[str]
     lat: NotRequired[Union[float, None]]
     lng: NotRequired[Union[float, None]]
@@ -8659,6 +8769,7 @@ class TransitInsightMeta(TypedDict):
     include_houses: bool
     timeline_pass_count: int
     generated_fact_count: int
+    ephemeris: NotRequired["EphemerisInfo"]
 
 
 class TransitInsightsResponse(TypedDict):
@@ -8777,6 +8888,7 @@ class TransitSearchMeta(TypedDict):
     range_end: str
     generated_at: str
     resolved_time: NotRequired[Union[dict[str, Any], None]]
+    ephemeris: NotRequired["EphemerisInfo"]
 
 
 class TransitSearchNextExact(TypedDict):
@@ -8894,6 +9006,8 @@ class TransitTimelineIndexMeta(TypedDict):
     range_end: str
     generated_at: str
     resolved_time: NotRequired[Union[dict[str, Any], None]]
+    orb_policy: NotRequired[Union[dict[str, Any], None]]
+    ephemeris: NotRequired["EphemerisInfo"]
     chart_id: str
     generated_document_count: int
     timeline_pass_count: int
@@ -8915,6 +9029,8 @@ class TransitTimelineMeta(TypedDict):
     range_end: str
     generated_at: str
     resolved_time: NotRequired[Union[dict[str, Any], None]]
+    orb_policy: NotRequired[Union[dict[str, Any], None]]
+    ephemeris: NotRequired["EphemerisInfo"]
 
 
 class TransitTimelineRequest(TypedDict):
@@ -9046,7 +9162,7 @@ class TransitsCalculateTransitPlanet(TypedDict):
     sign: str
     pos: float
     abs_pos: float
-    house: int
+    house: NotRequired[Union[int, None]]
     retrograde: bool
     speed: float
     variant: NotRequired[Union[str, None]]
@@ -9109,6 +9225,7 @@ class VargaRequest(TypedDict):
     day: int
     hour: int
     minute: int
+    second: NotRequired[int]
     city: NotRequired[str]
     lat: NotRequired[Union[float, None]]
     lng: NotRequired[Union[float, None]]
@@ -9126,6 +9243,7 @@ class VargasMetadata(TypedDict):
     house_system: str
     node_type: str
     timezone_used: str
+    ephemeris: NotRequired["EphemerisInfo"]
     requested_divisions: list[int]
     supported_divisions: list[int]
     calibrated_divisions: list[int]
@@ -9310,6 +9428,7 @@ class VedicChartRequest(TypedDict):
     day: int
     hour: int
     minute: int
+    second: NotRequired[int]
     city: NotRequired[str]
     lat: NotRequired[Union[float, None]]
     lng: NotRequired[Union[float, None]]
@@ -9559,6 +9678,7 @@ class VedicGocharTimelineRequest(TypedDict):
     day: int
     hour: int
     minute: int
+    second: NotRequired[int]
     city: NotRequired[str]
     lat: NotRequired[Union[float, None]]
     lng: NotRequired[Union[float, None]]
@@ -9881,6 +10001,7 @@ class VedicTransitInsightsRequest(TypedDict):
     day: int
     hour: int
     minute: int
+    second: NotRequired[int]
     city: NotRequired[str]
     lat: NotRequired[Union[float, None]]
     lng: NotRequired[Union[float, None]]
@@ -10484,6 +10605,7 @@ __all__ = [
     "EphemerisDisplay",
     "EphemerisDisplayMotionMarkers",
     "EphemerisGridCell",
+    "EphemerisInfo",
     "EphemerisMeta",
     "EphemerisRawRow",
     "EphemerisRequest",
@@ -10636,6 +10758,13 @@ __all__ = [
     "KPDashaMoonNakshatra",
     "KPDashaResponse",
     "KPDashaTimelinePeriod",
+    "KPHoraryDivision",
+    "KPHoraryInfo",
+    "KPHoraryMetadata",
+    "KPHoraryRequest",
+    "KPHoraryResponse",
+    "KPHorarySolver",
+    "KPHoraryTableResponse",
     "KPHouseSignificator",
     "KPHouseSignificatorLevels",
     "KPMetadata",

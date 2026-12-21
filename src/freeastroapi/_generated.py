@@ -280,6 +280,7 @@ class HoroscopeDailyResource:
         date: str | None = None,
         timezone: str | None = None,
         tz_str: str | None = None,
+        lang: str | None = None,
         locale: str | None = None,
         options: RequestOptions | None = None,
     ) -> schemas.HoroscopeDailyBulkResponse:
@@ -289,7 +290,7 @@ class HoroscopeDailyResource:
 
         ``GET /api/v1/horoscope/daily/bulk``
         """
-        return cast("schemas.HoroscopeDailyBulkResponse", self._client.request("GET", "/api/v1/horoscope/daily/bulk", params=_query({"date": date, "timezone": timezone, "tz_str": tz_str, "locale": locale}), json=None, options=options))
+        return cast("schemas.HoroscopeDailyBulkResponse", self._client.request("GET", "/api/v1/horoscope/daily/bulk", params=_query({"date": date, "timezone": timezone, "tz_str": tz_str, "lang": lang, "locale": locale}), json=None, options=options))
 
     def personal_v1(
         self,
@@ -1210,6 +1211,34 @@ class VedicResource:
         ``POST /api/v2/vedic/kp``
         """
         return cast("schemas.KPChartResponse", self._client.request("POST", "/api/v2/vedic/kp", params=None, json=body, options=options))
+
+    def kp_horary(
+        self,
+        body: schemas.KPHoraryRequest,
+        *,
+        options: RequestOptions | None = None,
+    ) -> schemas.KPHoraryResponse:
+        """Get KP Horary Chart from a 1-249 Number (v2)
+
+        Return a Krishnamurti Paddhati horary (Prashna) chart.
+
+        ``POST /api/v2/vedic/kp/horary``
+        """
+        return cast("schemas.KPHoraryResponse", self._client.request("POST", "/api/v2/vedic/kp/horary", params=None, json=body, options=options))
+
+    def kp_horary_table(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> schemas.KPHoraryTableResponse:
+        """List the 249 KP Horary Numbers (v2)
+
+        Return the 249 KP horary divisions: 243 subs, with the six subs that
+        straddle a sign boundary split in two.
+
+        ``GET /api/v2/vedic/kp/horary/table``
+        """
+        return cast("schemas.KPHoraryTableResponse", self._client.request("GET", "/api/v2/vedic/kp/horary/table", params=None, json=None, options=options))
 
     def kp_render(
         self,
@@ -2426,6 +2455,7 @@ class AsyncHoroscopeDailyResource:
         date: str | None = None,
         timezone: str | None = None,
         tz_str: str | None = None,
+        lang: str | None = None,
         locale: str | None = None,
         options: RequestOptions | None = None,
     ) -> schemas.HoroscopeDailyBulkResponse:
@@ -2435,7 +2465,7 @@ class AsyncHoroscopeDailyResource:
 
         ``GET /api/v1/horoscope/daily/bulk``
         """
-        return cast("schemas.HoroscopeDailyBulkResponse", await self._client.request("GET", "/api/v1/horoscope/daily/bulk", params=_query({"date": date, "timezone": timezone, "tz_str": tz_str, "locale": locale}), json=None, options=options))
+        return cast("schemas.HoroscopeDailyBulkResponse", await self._client.request("GET", "/api/v1/horoscope/daily/bulk", params=_query({"date": date, "timezone": timezone, "tz_str": tz_str, "lang": lang, "locale": locale}), json=None, options=options))
 
     async def personal_v1(
         self,
@@ -3356,6 +3386,34 @@ class AsyncVedicResource:
         ``POST /api/v2/vedic/kp``
         """
         return cast("schemas.KPChartResponse", await self._client.request("POST", "/api/v2/vedic/kp", params=None, json=body, options=options))
+
+    async def kp_horary(
+        self,
+        body: schemas.KPHoraryRequest,
+        *,
+        options: RequestOptions | None = None,
+    ) -> schemas.KPHoraryResponse:
+        """Get KP Horary Chart from a 1-249 Number (v2)
+
+        Return a Krishnamurti Paddhati horary (Prashna) chart.
+
+        ``POST /api/v2/vedic/kp/horary``
+        """
+        return cast("schemas.KPHoraryResponse", await self._client.request("POST", "/api/v2/vedic/kp/horary", params=None, json=body, options=options))
+
+    async def kp_horary_table(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> schemas.KPHoraryTableResponse:
+        """List the 249 KP Horary Numbers (v2)
+
+        Return the 249 KP horary divisions: 243 subs, with the six subs that
+        straddle a sign boundary split in two.
+
+        ``GET /api/v2/vedic/kp/horary/table``
+        """
+        return cast("schemas.KPHoraryTableResponse", await self._client.request("GET", "/api/v2/vedic/kp/horary/table", params=None, json=None, options=options))
 
     async def kp_render(
         self,
@@ -4491,6 +4549,8 @@ OPERATIONS: tuple[OperationInfo, ...] = (
     OperationInfo("v2_vedic_horoscope_daily_personal", "POST", "/api/v2/vedic/horoscope/daily/personal", ('vedic', 'horoscope', 'daily_personal'), True, (), (), False),
     OperationInfo("v2_vedic_horoscope_daily_sign", "GET", "/api/v2/vedic/horoscope/daily/sign", ('vedic', 'horoscope', 'daily_sign'), False, (), ('sign',), False),
     OperationInfo("v2_vedic_kp", "POST", "/api/v2/vedic/kp", ('vedic', 'kp'), True, (), (), False),
+    OperationInfo("v2_vedic_kp_horary", "POST", "/api/v2/vedic/kp/horary", ('vedic', 'kp_horary'), True, (), (), False),
+    OperationInfo("v2_vedic_kp_horary_table", "GET", "/api/v2/vedic/kp/horary/table", ('vedic', 'kp_horary_table'), False, (), (), False),
     OperationInfo("v2_vedic_kp_render", "POST", "/api/v2/vedic/kp/render", ('vedic', 'kp_render'), True, (), (), False),
     OperationInfo("v2_vedic_match", "POST", "/api/v2/vedic/match", ('vedic', 'match'), True, (), (), False),
     OperationInfo("v2_vedic_muhurat_personalized_search", "POST", "/api/v2/vedic/muhurat/personalized-search", ('vedic', 'muhurat', 'personalized_search'), True, (), (), False),
