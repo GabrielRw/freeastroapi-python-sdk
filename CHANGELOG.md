@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+- Sync with the production API (144 operations, 983 schemas).
+- Add KP horary: `vedic.kp_horary` (chart from a 1-249 number) and `vedic.kp_horary_table` (the 249 divisions).
+- **Type change:** `house` in `v1_transits_calculate` transit planets is now optional and can be `None` (was `int`).
+- Add `second` to most Vedic v1 requests and `boundary_precision` to the Vedic v2 dasha requests.
+- Add `ephemeris` to western transit and Vedic v2 metadata, `orb_policy` to transit timeline metadata and `day_start` to the KP ruling planets.
+- Add `lang` to the bulk daily horoscope; `locale` is now a deprecated alias.
+
 ## 0.3.0
 
 - Vendor the new spec (142 operations, 975 component schemas): every JSON operation now has a typed response (`TypedDict`s in `freeastroapi.schemas`) instead of `Any`; chart endpoints declare SVG and PNG, and `client.natal.report` documents its PDF form.
