@@ -64,6 +64,23 @@ class ChineseResource:
         """
         return cast("schemas.BaziChartResponse", self._client.request("POST", "/api/v1/chinese/bazi", params=None, json=body, options=options))
 
+    def bazi_chart(
+        self,
+        body: schemas.BaziChartRenderRequest,
+        *,
+        options: RequestOptions | None = None,
+    ) -> str:
+        """Render BaZi Chart (SVG/PNG)
+
+        Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+
+        ``POST /api/v1/chinese/bazi/chart``
+
+        Returns the response body (image/svg+xml, image/png) as text; for binary formats such as PNG call
+        ``client.request("POST", "/api/v1/chinese/bazi/chart", ..., response_type="bytes")``.
+        """
+        return cast("str", self._client.request("POST", "/api/v1/chinese/bazi/chart", params=None, json=body, options=options, accept="image/svg+xml, image/png", response_type="text"))
+
     def bazi_dictionary(
         self,
         *,
@@ -2238,6 +2255,23 @@ class AsyncChineseResource:
         ``POST /api/v1/chinese/bazi``
         """
         return cast("schemas.BaziChartResponse", await self._client.request("POST", "/api/v1/chinese/bazi", params=None, json=body, options=options))
+
+    async def bazi_chart(
+        self,
+        body: schemas.BaziChartRenderRequest,
+        *,
+        options: RequestOptions | None = None,
+    ) -> str:
+        """Render BaZi Chart (SVG/PNG)
+
+        Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+
+        ``POST /api/v1/chinese/bazi/chart``
+
+        Returns the response body (image/svg+xml, image/png) as text; for binary formats such as PNG call
+        ``client.request("POST", "/api/v1/chinese/bazi/chart", ..., response_type="bytes")``.
+        """
+        return cast("str", await self._client.request("POST", "/api/v1/chinese/bazi/chart", params=None, json=body, options=options, accept="image/svg+xml, image/png", response_type="text"))
 
     async def bazi_dictionary(
         self,
@@ -4438,6 +4472,7 @@ class OperationInfo:
 OPERATIONS: tuple[OperationInfo, ...] = (
     OperationInfo("v1_ai_generate", "POST", "/api/v1/ai/generate", ('ai', 'generate'), True, (), (), False),
     OperationInfo("v1_chinese_bazi", "POST", "/api/v1/chinese/bazi", ('chinese', 'bazi'), True, (), (), False),
+    OperationInfo("v1_chinese_bazi_chart", "POST", "/api/v1/chinese/bazi/chart", ('chinese', 'bazi_chart'), True, (), (), False),
     OperationInfo("v1_chinese_bazi_dictionary", "GET", "/api/v1/chinese/bazi/dictionary", ('chinese', 'bazi_dictionary'), False, (), (), False),
     OperationInfo("v1_chinese_bazi_flow", "POST", "/api/v1/chinese/bazi/flow", ('chinese', 'bazi_flow'), True, (), (), False),
     OperationInfo("v1_chinese_bazi_health", "POST", "/api/v1/chinese/bazi/health", ('chinese', 'bazi_health'), True, (), (), False),
