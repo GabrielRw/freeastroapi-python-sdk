@@ -941,6 +941,9 @@ class BaziChartAstroDebug(TypedDict):
     resolved_timezone: str
     time_standard: str
     equation_of_time_minutes: float
+    birth_instant_utc: str
+    solar_term_reference_time: str
+    solar_terms_timezone: str
     solar_terms: dict[str, str]
 
 
@@ -1049,6 +1052,8 @@ class BaziChartInteractionTransformEvidence(TypedDict):
 
 class BaziChartLuckCycle(TypedDict):
     start_age_years: int
+    start_age_months: NotRequired[Union[int, None]]
+    start_age_days: NotRequired[Union[int, None]]
     is_forward: bool
     pillars: list["BaziChartLuckCyclePillar"]
 
@@ -1129,6 +1134,30 @@ class BaziChartProfessionalProfessionalDebug(TypedDict):
     yong_shen_rationale: list[str]
     structure_rationale: str
     xi_ji_method: str
+
+
+class BaziChartRenderRequest(TypedDict):
+    year: int
+    month: int
+    day: int
+    hour: NotRequired[Union[int, None]]
+    minute: NotRequired[Union[int, None]]
+    lat: NotRequired[Union[float, None]]
+    lng: NotRequired[Union[float, None]]
+    city: NotRequired[Union[str, None]]
+    tz_str: NotRequired[Union[str, None]]
+    sex: NotRequired[Literal["M", "F"]]
+    time_standard: NotRequired[Literal["civil", "true_solar", "true_solar_absolute"]]
+    calendar: NotRequired[Literal["gregorian", "julian"]]
+    lang: NotRequired[Literal["en", "zh-Hans", "zh-Hant"]]
+    format: NotRequired[Literal["svg", "png"]]
+    view: NotRequired[Literal["full", "pillars", "luck"]]
+    theme: NotRequired[Literal["light", "dark"]]
+    color: NotRequired[bool]
+    column_order: NotRequired[Literal["rtl", "ltr"]]
+    layout: NotRequired[Literal["desktop", "mobile"]]
+    width: NotRequired[Union[int, None]]
+    png_quality_scale: NotRequired[float]
 
 
 class BaziChartResponse(TypedDict):
@@ -10410,6 +10439,7 @@ __all__ = [
     "BaziChartPillarZhiInfo",
     "BaziChartProfessional",
     "BaziChartProfessionalProfessionalDebug",
+    "BaziChartRenderRequest",
     "BaziChartResponse",
     "BaziChartStar",
     "BaziChartStarTriggerRule",
